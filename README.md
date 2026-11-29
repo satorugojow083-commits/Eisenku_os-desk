@@ -1,3 +1,5 @@
+> **EISENKU Store** ahora vive en **https://eisenku.netlify.app** (EISEN OS 12 NOVA, EISENKU OMNI y todas las apps). Este sitio de Vercel redirige allí con la misma ruta.
+
 # EISENKU Technology · EISEN OS PRIME
 
 **Innova. Explora. Crea.**
