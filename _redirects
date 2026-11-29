@@ -1,0 +1,7 @@
+/os            https://eisen-os-desk.netlify.app/          301
+/os/*          https://eisen-os-desk.netlify.app/:splat    301
+/descargas/EISEN_OS_latest.apk      /descargas/EISEN_OS_12.0.0.apk      302
+/descargas/EISEN_OS_latest_PC.zip   /descargas/EISEN_OS_12.0.0_PC.zip   302
+/descargas/EISENKU_OMNI_latest.apk  /descargas/EISENKU_OMNI_1.0.0.apk   302
+/tienda        /    301
+/store         /    301

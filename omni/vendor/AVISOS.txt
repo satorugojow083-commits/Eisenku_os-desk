@@ -1,0 +1,4 @@
+EISENKU OMNI incluye software de terceros:
+
+- MediaPipe Hands 0.4.1675469240 (@mediapipe/hands) · Copyright Google LLC · Licencia Apache 2.0 · https://github.com/google-ai-edge/mediapipe
+- three.js r170 · Copyright 2010-2024 three.js authors · Licencia MIT · https://threejs.org (ver three-LICENSE.txt)

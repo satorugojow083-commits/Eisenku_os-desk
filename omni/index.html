@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>EISENKU OMNI · manos, video, 3D y juegos</title>
+<meta name="description" content="EISENKU OMNI: controla todo con tus manos. Editor de video, lienzo en el aire, mundo 3D, fotomatón, música, presentaciones y juegos. Gratis y sin conexión.">
+<meta name="theme-color" content="#0b0a10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="stylesheet" href="css/omni.css">
+</head>
+<body>
+<div id="app">
+  <header id="bar">
+    <button class="ib" id="b-back" aria-label="Volver al inicio" hidden>←</button>
+    <div class="logo"><img src="img/icon-192.png" alt=""><b id="b-title">EISENKU <span class="gt">OMNI</span></b></div>
+    <div class="sp"></div>
+    <button class="pill" id="b-hands" aria-pressed="false"><span class="dot"></span><span class="t">Manos apagadas</span></button>
+    <button class="ib" id="b-cam" aria-label="Ver cámara" title="Ver cámara">📷</button>
+    <button class="ib" id="b-full" aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
+  </header>
+  <main id="view"></main>
+</div>
+<div id="cur" aria-hidden="true"></div>
+<div id="pip" hidden><canvas width="320" height="240"></canvas><span>Arrástrame</span></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/core.js"></script>
+<script src="js/hands.js"></script>
+<script src="js/mod-video.js"></script>
+<script src="js/mod-draw.js"></script>
+<script type="module" src="js/mod-3d.js"></script>
+<script src="js/mod-desk.js"></script>
+<script src="js/mod-photo.js"></script>
+<script src="js/mod-music.js"></script>
+<script src="js/mod-present.js"></script>
+<script src="js/mod-games.js"></script>
+<script>Omni.boot();</script>
+</body>
+</html>

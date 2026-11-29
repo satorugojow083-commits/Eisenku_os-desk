@@ -1,0 +1,23 @@
+{
+  "name": "EISENKU Store",
+  "short_name": "EISENKU Store",
+  "description": "Descargas oficiales de EISENKU Technology",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07070b",
+  "theme_color": "#07070b",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "img/brand/store-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/brand/store-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

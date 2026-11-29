@@ -1,0 +1,27 @@
+{
+  "product": "EISEN OS",
+  "version": "12.0.0",
+  "edition": "NOVA",
+  "date": "2026-11-28",
+  "android": {
+    "file": "https://eisenku.netlify.app/descargas/EISEN_OS_12.0.0.apk",
+    "package": "com.eisenku.eisenos",
+    "sha256": "feb4506151760ad6c0475467d4f64087fcc36e5ef7bd5ec69b5577856d54a9dc",
+    "size": 3501416
+  },
+  "pc": {
+    "file": "https://eisenku.netlify.app/descargas/EISEN_OS_12.0.0_PC.zip",
+    "sha256": "1636829e1516cef0a05a00cfc6586955ad00dc2eae033f1d6a19f4270b971a82",
+    "size": 3097637
+  },
+  "web": "https://eisen-os-desk.netlify.app/",
+  "omni": {
+    "version": "1.0.0",
+    "file": "https://eisenku.netlify.app/descargas/EISENKU_OMNI_1.0.0.apk",
+    "package": "com.eisenku.omni",
+    "sha256": "f0d89bec874cc68504856479fc99c218976a4ee6350b931d886a82ed63d75159",
+    "size": 14685114
+  },
+  "certificateSha256": "6fe657bb8f15668e12da1a655d4768de2454758beb5d86f3e6b4e3830af216f9",
+  "store": "https://eisenku.netlify.app/"
+}

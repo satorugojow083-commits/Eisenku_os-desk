@@ -1,0 +1,28 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(), interest-cohort=()
+
+/
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors *; base-uri 'self'; form-action 'none'
+/index.html
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors *; base-uri 'self'; form-action 'none'
+
+/descargas/*
+  Content-Disposition: attachment
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+/descargas/*.apk
+  Content-Type: application/vnd.android.package-archive
+/wallpapers/jpg/*
+  Content-Disposition: attachment
+/release.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+/assets/*
+  Cache-Control: public, max-age=86400
+/img/*
+  Cache-Control: public, max-age=86400
