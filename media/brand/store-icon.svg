@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="istorebg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1b2c"/><stop offset=".55" stop-color="#170f19"/><stop offset="1" stop-color="#0b0a0e"/></linearGradient>
+    <radialGradient id="istoreg1" cx=".85" cy=".1" r=".75"><stop offset="0" stop-color="#ff4fa3" stop-opacity=".55"/><stop offset="1" stop-color="#ff4fa3" stop-opacity="0"/></radialGradient>
+    <radialGradient id="istoreg2" cx=".05" cy=".95" r=".75"><stop offset="0" stop-color="#22e3a3" stop-opacity=".45"/><stop offset="1" stop-color="#22e3a3" stop-opacity="0"/></radialGradient>
+    <linearGradient id="istorering" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ac0"/><stop offset=".5" stop-color="#ff4fa3"/><stop offset="1" stop-color="#22e3a3"/></linearGradient>
+    <filter id="istoreblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="istoreglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="istoreclip"><rect width="512" height="512"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="url(#istorebg)"/>
+  <rect width="512" height="512" fill="url(#istoreg1)"/>
+  <rect width="512" height="512" fill="url(#istoreg2)"/>
+  <path d="M96 210 L416 210 L392 430 Q390 452 368 452 L144 452 Q122 452 120 430Z" fill="none" stroke="url(#istorering)" stroke-width="16" stroke-linejoin="round" opacity=".9"/><path d="M180 210 Q180 120 256 120 Q332 120 332 210" fill="none" stroke="url(#istorering)" stroke-width="16" stroke-linecap="round" opacity=".9"/>
+  <g clip-path="url(#istoreclip)" transform="translate(16 10) scale(.94)">
+  <defs>
+    <linearGradient id="istorehair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6B9D8"/><stop offset=".35" stop-color="#F28DBC"/><stop offset="1" stop-color="#D079A2"/></linearGradient>
+    <linearGradient id="istorehairB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D079A2"/><stop offset="1" stop-color="#B25F89"/></linearGradient>
+    <radialGradient id="istoreiris" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#a6cf7e"/><stop offset=".45" stop-color="#7FA85E"/><stop offset="1" stop-color="#4E7238"/></radialGradient>
+    <linearGradient id="istoreskin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEEF4"/><stop offset="1" stop-color="#F1D9E9"/></linearGradient>
+    <linearGradient id="istorelens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a2f6e" stop-opacity=".34"/><stop offset=".6" stop-color="#3a1d40" stop-opacity=".22"/><stop offset="1" stop-color="#2B1826" stop-opacity=".30"/></linearGradient>
+    <linearGradient id="istorejacket" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#352634"/><stop offset="1" stop-color="#140E16"/></linearGradient>
+    <linearGradient id="istoremetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4eef6"/><stop offset=".5" stop-color="#BB9FB8"/><stop offset="1" stop-color="#9B8098"/></linearGradient>
+  </defs>
+  <!-- pelo de atrás -->
+  <path d="M118 256 Q96 176 146 118 Q196 64 262 66 Q334 68 378 116 Q424 170 400 256 L426 296 Q400 290 392 304 Q402 346 368 376 L144 376 Q110 346 120 304 Q110 292 86 298Z" fill="url(#istorehairB)" stroke="#8c3f66" stroke-width="3"/>
+  <!-- cuello y busto -->
+  <path d="M226 352 L286 352 L292 400 L220 400Z" fill="#E0B9CE"/>
+  <path d="M108 512 Q112 420 186 398 L222 386 Q256 412 290 386 L326 398 Q400 420 404 512Z" fill="url(#istorejacket)"/>
+  <path d="M222 386 Q256 410 290 386 L296 420 Q256 446 216 420Z" fill="#261B26"/>
+  <path d="M216 382 Q256 404 296 382 L300 404 Q256 428 212 404Z" fill="#352634"/>
+  <path d="M256.00 401.00L258.91 408.00L266.46 408.60L260.71 413.53L262.47 420.90L256.00 416.95L249.53 420.90L251.29 413.53L245.54 408.60L253.09 408.00Z" fill="url(#istoremetal)"/>
+  <path d="M186 398 L214 404 L236 512 L196 512 Q176 452 186 398Z" fill="#EDE4EE"/>
+  <path d="M326 398 L298 404 L276 512 L316 512 Q336 452 326 398Z" fill="#EDE4EE"/>
+  <path d="M190 402 L214 404 L230 470" fill="none" stroke="#D4C0D4" stroke-width="5"/>
+  <path d="M322 402 L298 404 L282 470" fill="none" stroke="#D4C0D4" stroke-width="5"/>
+  <path d="M238 430 Q256 452 274 430 L270 512 L242 512Z" fill="#140E16" opacity=".6"/>
+  <path d="M224 448 Q256 478 288 448" fill="none" stroke="url(#istoremetal)" stroke-width="3.5"/>
+  <path d="M214 466 Q256 504 298 466" fill="none" stroke="url(#istoremetal)" stroke-width="3" stroke-dasharray="7 5"/>
+  <!-- moños rosas en los hombros -->
+  <g transform="translate(150 446) rotate(-14)"><path d="M0 0 L-26 -16 L-24 16Z M0 0 L26 -16 L24 16Z" fill="#F28DBC"/><circle r="7" fill="#D079A2"/><path d="M-4 6 L-12 40 M4 6 L14 38" stroke="#F28DBC" stroke-width="6" stroke-linecap="round"/></g>
+  <g transform="translate(362 446) rotate(14)"><path d="M0 0 L-26 -16 L-24 16Z M0 0 L26 -16 L24 16Z" fill="#F28DBC"/><circle r="7" fill="#D079A2"/><path d="M-4 6 L-12 40 M4 6 L14 38" stroke="#F28DBC" stroke-width="6" stroke-linecap="round"/></g>
+  <!-- orejas con aretes -->
+  <ellipse cx="146" cy="282" rx="18" ry="26" fill="#F1D9E9"/><ellipse cx="366" cy="282" rx="18" ry="26" fill="#F1D9E9"/>
+  <circle cx="142" cy="300" r="3" fill="url(#istoremetal)"/><circle cx="150" cy="294" r="2.5" fill="url(#istoremetal)"/>
+  <path d="M140 306 L140 330 M132 314 L148 314" stroke="url(#istoremetal)" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="370" cy="300" r="3" fill="url(#istoremetal)"/><path d="M372.00 309.00L374.38 314.72L380.56 315.22L375.85 319.25L377.29 325.28L372.00 322.05L366.71 325.28L368.15 319.25L363.44 315.22L369.62 314.72Z" fill="url(#istoremetal)"/>
+  <!-- cara -->
+  <path d="M150 246 Q150 172 256 168 Q362 172 362 246 Q364 292 338 328 Q306 366 256 368 Q206 366 174 328 Q148 292 150 246Z" fill="url(#istoreskin)" stroke="#c98aa8" stroke-opacity=".55" stroke-width="3"/>
+  <path d="M150 238 Q200 214 256 214 Q312 214 362 238 L362 262 Q312 240 256 240 Q200 240 150 262Z" fill="#E0B9CE" opacity=".45"/>
+  <ellipse cx="196" cy="316" rx="22" ry="12" fill="#F0A8C4" opacity=".55"/><ellipse cx="316" cy="316" rx="22" ry="12" fill="#F0A8C4" opacity=".55"/>
+  <g>
+      <path d="M173 262 Q176 230 206 228 Q237 230 240 262 Q236 300 206 302 Q175 300 173 262Z" fill="#fff"/>
+      <ellipse cx="204" cy="268" rx="25" ry="31" fill="url(#istoreiris)"/>
+      <ellipse cx="204" cy="272" rx="12" ry="15" fill="#2B1830"/>
+      <path d="M188 286 Q208 296 228 284" fill="none" stroke="#b8d98f" stroke-width="3" opacity=".75"/>
+      <circle cx="194" cy="254" r="8.5" fill="#fff"/>
+      <circle cx="214" cy="285" r="4" fill="#fff" opacity=".9"/>
+      <path d="M168 258 Q176 222 208 222 Q240 222 246 254" fill="none" stroke="#261B26" stroke-width="8" stroke-linecap="round"/>
+      <path d="M168 258 l-11 -6" stroke="#261B26" stroke-width="6" stroke-linecap="round"/>
+    </g><g>
+      <path d="M273 262 Q276 230 306 228 Q337 230 340 262 Q336 300 306 302 Q275 300 273 262Z" fill="#fff"/>
+      <ellipse cx="308" cy="268" rx="25" ry="31" fill="url(#istoreiris)"/>
+      <ellipse cx="308" cy="272" rx="12" ry="15" fill="#2B1830"/>
+      <path d="M288 286 Q308 296 328 284" fill="none" stroke="#b8d98f" stroke-width="3" opacity=".75"/>
+      <circle cx="316" cy="254" r="8.5" fill="#fff"/>
+      <circle cx="296" cy="285" r="4" fill="#fff" opacity=".9"/>
+      <path d="M268 258 Q276 222 308 222 Q340 222 346 254" fill="none" stroke="#261B26" stroke-width="8" stroke-linecap="round"/>
+      <path d="M346 254 l11 -6" stroke="#261B26" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  <!-- gafas: cristal violeta translúcido y montura fina -->
+  <g>
+    <ellipse cx="206" cy="266" rx="46" ry="38" fill="url(#istorelens)"/>
+    <ellipse cx="306" cy="266" rx="46" ry="38" fill="url(#istorelens)"/>
+    <path d="M176 248 Q186 236 200 234" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+    <path d="M276 248 Q286 236 300 234" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+    <ellipse cx="206" cy="266" rx="46" ry="38" fill="none" stroke="#140E16" stroke-width="5"/>
+    <ellipse cx="306" cy="266" rx="46" ry="38" fill="none" stroke="#140E16" stroke-width="5"/>
+    <path d="M250 262 Q256 256 262 262" fill="none" stroke="#140E16" stroke-width="5" stroke-linecap="round"/>
+    <path d="M160 258 L146 254 M352 258 L366 254" stroke="#140E16" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path d="M252 306 Q256 310 260 306" fill="none" stroke="#E0B9CE" stroke-width="3" stroke-linecap="round"/>
+  <path d="M232 330 Q256 334 280 330 Q276 358 256 360 Q236 358 232 330Z" fill="#7a2546"/>
+       <path d="M242 350 Q256 342 270 350 Q264 360 256 360 Q248 360 242 350Z" fill="#F28DBC"/>
+       <path d="M262 331 L268 331 L265 341Z" fill="#fff"/>
+       <path d="M232 330 Q256 334 280 330" fill="none" stroke="#2B1830" stroke-width="4" stroke-linecap="round"/>
+  <!-- flequillo y mechones -->
+  <path d="M140 250 Q128 168 192 124 Q256 92 322 120 Q392 154 378 250 L362 214 Q366 240 354 262 Q350 230 334 204 Q336 232 322 248 Q318 216 300 194 Q302 222 288 236 Q282 206 266 186 Q268 214 256 228 Q246 204 232 190 Q236 218 222 236 Q214 210 202 198 Q206 228 190 250 Q184 222 174 206 Q176 236 160 262 Q156 230 152 220Z" fill="#D079A2"/>
+  <path d="M142 238 Q132 162 194 122 Q256 90 320 118 Q388 150 376 238 L358 204 Q360 228 348 244 Q344 214 328 196 Q326 222 314 232 Q308 204 292 188 Q292 214 278 226 Q272 198 256 182 Q252 210 240 222 Q238 196 222 184 Q224 214 208 230 Q204 204 194 194 Q194 222 180 240 Q176 214 168 202 Q166 226 154 246Z" fill="url(#istorehair)" stroke="#a8517d" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M128 262 Q112 220 132 182 L148 248Z M384 262 Q400 220 380 182 L364 248Z" fill="url(#istorehair)"/>
+  <path d="M120 236 L104 206 L136 220Z M392 236 L410 206 L376 220Z M150 150 L124 128 L170 134Z M362 150 L388 128 L342 134Z" fill="#F28DBC"/>
+  <!-- mechón blanco descentrado que baja hasta el ojo -->
+  <path d="M226 132 Q214 180 232 232 L236 270 Q246 226 246 186 Q244 150 226 132Z" fill="#FBEAF4"/>
+  <path d="M230 150 Q226 190 238 238" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+  <!-- brillos del pelo -->
+  <path d="M182 150 Q218 126 256 124" fill="none" stroke="#F6B9D8" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+  <path d="M286 128 Q322 138 342 158" fill="none" stroke="#F6B9D8" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+  <!-- ahoge -->
+  <path d="M258 102 Q252 60 286 46 Q268 70 280 98Z" fill="#F28DBC"/>
+  <path d="M262 98 Q262 70 280 54" fill="none" stroke="#F6B9D8" stroke-width="3" opacity=".8"/>
+  <!-- broches: X negra y estrella plateada -->
+  <g transform="translate(318 170) rotate(12)"><path d="M-14 -14 L14 14 M14 -14 L-14 14" stroke="#261B26" stroke-width="9" stroke-linecap="round"/></g>
+  <path d="M190.95 155.26L193.50 166.69L204.83 169.63L194.75 175.59L195.45 187.28L186.67 179.53L175.77 183.81L180.42 173.06L172.99 164.02L184.65 165.12Z" fill="url(#istoremetal)" stroke="#ffffff88" stroke-width="1.5"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+# EISEN OS 12 NOVA · Netlify (eisen-os-desk.netlify.app)
+# Sitio estático + funciones /search (Buscador EISEN: solo motores de búsqueda fijos) y /ai (opcional).
+# Netlify prohíbe operar proxies abiertos (Acceptable Use Policy, regla 2): aquí no se publica el proxy del
+# navegador. El navegador completo con proxy va en el APK y en la versión para PC (en tu propio equipo).
+[build]
+  publish = "."
+  command = ""
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
