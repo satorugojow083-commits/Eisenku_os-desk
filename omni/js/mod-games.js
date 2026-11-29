@@ -12,7 +12,7 @@
   const best = (id, v) => { const b = O.store.get('best_' + id, 0); if (v != null && v > b) { O.store.set('best_' + id, v); return true; } return v == null ? b : false; };
   function sfx(f, d = 0.12, type = 'sine', vol = 0.18) { const ac = O.actx(); if (!ac || ac.state !== 'running') return; const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, ac.currentTime); o.frequency.exponentialRampToValueAtTime(f * 1.6, ac.currentTime + d); g.gain.setValueAtTime(vol, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + d); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + d); }
 
-  function mount(box) { G = { box }; menu(); }
+  function mount(box) { G = { box }; O.gamesPeek = () => (G && G.peek ? G.peek() : []); menu(); }
   function stop() { if (!G) return; cancelAnimationFrame(G.raf); if (G.off) G.off(); G.off = null; }
   function menu() {
     stop(); G.box.innerHTML = '';
@@ -52,6 +52,7 @@
   /* ---------- Burbujas ---------- */
   function bubbles({ cv, x, dp, tips }) {
     let B = [], P = [], score = 0, t0 = performance.now(), end = false, combo = 0, lastPop = 0, rec = false;
+    G.peek = () => B.map(b => ({ x: b.x / dp, y: b.y / dp }));
     return (dt, now) => {
       const W = cv.width, H = cv.height, left = Math.max(0, 60 - (now - t0) / 1000);
       if (!end && Math.random() < dt * (1.6 + (60 - left) / 25)) { const r = rnd(26, 58) * dp, gold = Math.random() < 0.07; B.push({ x: rnd(r, W - r), y: H + r, r, vy: rnd(70, 140) * dp * (gold ? 1.5 : 1), ph: rnd(0, 6), hue: gold ? 48 : rnd(150, 340), gold }); }
@@ -82,6 +83,7 @@
   function slice({ cv, x, dp, tips }) {
     const FR = ['🍉', '🍍', '🍎', '🍊', '🍓', '🥝', '🍑', '🥭'];
     let F = [], halves = [], juice = [], trail = [], score = 0, lives = 3, end = false, next = 0, rec = false;
+    G.peek = () => F.map(f => ({ x: f.x / dp, y: f.y / dp, vy: f.vy / dp, bomb: f.e === '💣' }));
     return (dt, now) => {
       const W = cv.width, H = cv.height, gr = 900 * dp;
       if (!end && now > next) { next = now + rnd(500, 1100) - Math.min(400, score * 6); const n = Math.random() < 0.3 ? 2 : 1; for (let i = 0; i < n; i++) F.push({ x: rnd(W * 0.15, W * 0.85), y: H + 40 * dp, vx: rnd(-160, 160) * dp, vy: -rnd(820, 1080) * dp * Math.sqrt(H / (800 * dp)), r: 40 * dp, e: Math.random() < 0.16 ? '💣' : FR[Math.floor(Math.random() * FR.length)], rot: 0, vr: rnd(-3, 3) }); }

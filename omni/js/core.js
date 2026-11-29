@@ -82,7 +82,7 @@
   /* ---------- módulos ---------- */
   Omni.reg = m => { if (Omni.mods.some(x => x.id === m.id)) return; Omni.mods.push(m); Omni.mods.sort((a, b) => (a.order || 50) - (b.order || 50)); if (Omni.booted && !Omni.cur) home(); };
   function unmount() {
-    if (!Omni.cur) return;
+    if (!Omni.cur) { view.innerHTML = ''; return; }
     try { Omni.cur.unmount && Omni.cur.unmount(); } catch (e) { console.warn(e); }
     Omni.cur = null; view.innerHTML = '';
   }
