@@ -19,8 +19,6 @@ class Db(context: Context) : SQLiteOpenHelper(context, "neural.db", null, 1) {
             "CREATE TABLE chunks(id INTEGER PRIMARY KEY AUTOINCREMENT,doc_id INTEGER REFERENCES documents(id) ON DELETE CASCADE,idx INTEGER,text TEXT)",
             "CREATE INDEX idx_chunks_doc ON chunks(doc_id)",
             "CREATE INDEX idx_doc_title ON documents(title)",
-            "CREATE UNIQUE INDEX uq_memory_text ON memory(text)",
-            "CREATE UNIQUE INDEX uq_qa_question ON qa(question)",
             "CREATE VIRTUAL TABLE chunks_fts USING fts4(text, tokenize=unicode61 \"remove_diacritics=2\")",
             "CREATE TABLE memory(id INTEGER PRIMARY KEY AUTOINCREMENT,kind TEXT,text TEXT,pinned INTEGER DEFAULT 0,created INTEGER)",
             "CREATE TABLE conversations(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT,created INTEGER,updated INTEGER)",
@@ -29,7 +27,9 @@ class Db(context: Context) : SQLiteOpenHelper(context, "neural.db", null, 1) {
             "CREATE TABLE registry(id INTEGER PRIMARY KEY AUTOINCREMENT,kind TEXT,name TEXT,note TEXT,created INTEGER)",
             "CREATE TABLE oplog(id INTEGER PRIMARY KEY AUTOINCREMENT,ts INTEGER,actor TEXT,action TEXT,detail TEXT)",
             "CREATE TABLE models(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,path TEXT,size INTEGER,arch TEXT,params TEXT,ctx INTEGER,quant TEXT,added INTEGER)",
-            "CREATE TABLE projects(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,created INTEGER)"
+            "CREATE TABLE projects(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,created INTEGER)",
+            "CREATE UNIQUE INDEX uq_memory_text ON memory(text)",
+            "CREATE UNIQUE INDEX uq_qa_question ON qa(question)"
         ).forEach(db::execSQL)
     }
 
