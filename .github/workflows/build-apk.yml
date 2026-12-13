@@ -1,0 +1,38 @@
+name: Compilar APK
+on:
+  push:
+    branches: [eisenku-neural]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: android-actions/setup-android@v3
+      - name: Instalar SDK, NDK y CMake
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.13113456" "cmake;3.31.6"
+      - name: Descargar llama.cpp (commit fijado)
+        run: bash scripts/fetch_llama_cpp.sh
+      - name: Compilar
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-log
+          path: build.log
+      - name: Publicar APK en Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk EISENKU-NEURAL.apk
+          gh release create "neural-${{ github.run_number }}" EISENKU-NEURAL.apk --title "EISENKU NEURAL build ${{ github.run_number }}" --notes "APK debug. Instalar permitiendo apps desconocidas."
