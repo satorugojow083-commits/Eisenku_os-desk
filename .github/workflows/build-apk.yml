@@ -25,7 +25,7 @@ jobs:
           chmod +x gradlew
           set -o pipefail
           ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log || {
-            grep -E "^e: |error:|What went wrong|Execution failed|FAILED|Could not|not found|Unresolved" build.log | head -40 | cut -c1-400 | while IFS= read -r l; do echo "::error::$l"; done
+            grep -E "^e: |error:|What went wrong|Execution failed|FAILED|Could not|not found|Unresolved" build.log | head -90 | cut -c1-400 | while IFS= read -r l; do echo "::error::$l"; done
             exit 1
           }
       - uses: actions/upload-artifact@v4

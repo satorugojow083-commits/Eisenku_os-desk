@@ -82,13 +82,13 @@ class Db(context: Context) : SQLiteOpenHelper(context, "neural.db", null, 1) {
         val db = writableDatabase
         db.beginTransaction()
         try {
-            db.execSQL("DELETE FROM chunks_fts WHERE docid IN (SELECT id FROM chunks WHERE doc_id=?)", arrayOf(id))
+            db.execSQL("DELETE FROM chunks_fts WHERE docid IN (SELECT id FROM chunks WHERE doc_id=?)", arrayOf<Any?>(id))
             db.delete("documents", "id=?", arrayOf(id.toString()))
             db.setTransactionSuccessful()
         } finally { db.endTransaction() }
     }
     suspend fun setDocEnabled(id: Long, on: Boolean) = withContext(Dispatchers.IO) {
-        writableDatabase.execSQL("UPDATE documents SET enabled=? WHERE id=?", arrayOf(if (on) 1 else 0, id))
+        writableDatabase.execSQL("UPDATE documents SET enabled=? WHERE id=?", arrayOf<Any?>(if (on) 1 else 0, id))
     }
 
     /** Búsqueda de texto completo (FTS4). [match] es una expresión MATCH ya construida. */
@@ -108,7 +108,7 @@ class Db(context: Context) : SQLiteOpenHelper(context, "neural.db", null, 1) {
         rows("SELECT id,kind,text,pinned,created FROM memory ORDER BY pinned DESC,id DESC LIMIT 300") { MemoryItem(it.getLong(0), it.getString(1), it.getString(2), it.getInt(3) == 1, it.getLong(4)) }
     }
     suspend fun deleteMemory(id: Long) = withContext(Dispatchers.IO) { writableDatabase.delete("memory", "id=?", arrayOf(id.toString())) }
-    suspend fun toggleMemoryPin(id: Long) = withContext(Dispatchers.IO) { writableDatabase.execSQL("UPDATE memory SET pinned=1-pinned WHERE id=?", arrayOf(id)) }
+    suspend fun toggleMemoryPin(id: Long) = withContext(Dispatchers.IO) { writableDatabase.execSQL("UPDATE memory SET pinned=1-pinned WHERE id=?", arrayOf<Any?>(id)) }
 
     // ---------- Conversaciones ----------
     suspend fun newConversation(title: String): Long = withContext(Dispatchers.IO) {
@@ -119,10 +119,10 @@ class Db(context: Context) : SQLiteOpenHelper(context, "neural.db", null, 1) {
     }
     suspend fun deleteConversation(id: Long) = withContext(Dispatchers.IO) { writableDatabase.delete("conversations", "id=?", arrayOf(id.toString())) }
     suspend fun addMessage(conv: Long, role: String, text: String, sources: String = ""): Long = withContext(Dispatchers.IO) {
-        writableDatabase.execSQL("UPDATE conversations SET updated=? WHERE id=?", arrayOf(now(), conv))
+        writableDatabase.execSQL("UPDATE conversations SET updated=? WHERE id=?", arrayOf<Any?>(now(), conv))
         writableDatabase.insert("messages", null, ContentValues().apply { put("conv_id", conv); put("role", role); put("text", text); put("sources", sources); put("created", now()) })
     }
-    suspend fun updateMessage(id: Long, text: String) = withContext(Dispatchers.IO) { writableDatabase.execSQL("UPDATE messages SET text=? WHERE id=?", arrayOf(text, id)) }
+    suspend fun updateMessage(id: Long, text: String) = withContext(Dispatchers.IO) { writableDatabase.execSQL("UPDATE messages SET text=? WHERE id=?", arrayOf<Any?>(text, id)) }
     suspend fun messages(conv: Long) = withContext(Dispatchers.IO) {
         rows("SELECT id,conv_id,role,text,sources,created FROM messages WHERE conv_id=? ORDER BY id", arrayOf(conv.toString())) {
             Message(it.getLong(0), it.getLong(1), it.getString(2), it.getString(3), it.getString(4) ?: "", it.getLong(5))
@@ -137,7 +137,7 @@ class Db(context: Context) : SQLiteOpenHelper(context, "neural.db", null, 1) {
         rows("SELECT id,question,answer,rating,correction,created FROM qa ORDER BY id DESC LIMIT 300") { QA(it.getLong(0), it.getString(1), it.getString(2), it.getInt(3), it.getString(4) ?: "", it.getLong(5)) }
     }
     suspend fun rateQA(id: Long, rating: Int, correction: String) = withContext(Dispatchers.IO) {
-        writableDatabase.execSQL("UPDATE qa SET rating=?,correction=? WHERE id=?", arrayOf(rating, correction, id))
+        writableDatabase.execSQL("UPDATE qa SET rating=?,correction=? WHERE id=?", arrayOf<Any?>(rating, correction, id))
     }
     suspend fun deleteQA(id: Long) = withContext(Dispatchers.IO) { writableDatabase.delete("qa", "id=?", arrayOf(id.toString())) }
 
