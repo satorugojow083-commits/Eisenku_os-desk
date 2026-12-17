@@ -1,0 +1,36 @@
+name: eisentag-apk
+on:
+  push:
+    branches: [eisentag-apk]
+    paths: ['eisentag/**', '.github/workflows/eisentag-apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Compilar APK
+        working-directory: eisentag
+        run: gradle --no-daemon --stacktrace assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EisenTag-AR-apk
+          path: eisentag/app/build/outputs/apk/debug/app-debug.apk
+      - name: Guardar APK en la rama
+        run: |
+          mkdir -p dist
+          cp eisentag/app/build/outputs/apk/debug/app-debug.apk dist/EisenTag-AR.apk
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add dist/EisenTag-AR.apk
+          git commit -m "APK compilado [skip ci]" || echo "sin cambios"
+          git push
